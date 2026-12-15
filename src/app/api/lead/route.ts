@@ -1,7 +1,7 @@
 import { after, type NextRequest } from "next/server";
 import { checkBotId } from "botid/server";
 import { LEAD_SOURCES, leadSourceLabel, trafficType } from "@/lib/leadSources";
-import { sanitizeAttribution, type Attribution } from "@/lib/attribution";
+import { aiAssistantName, sanitizeAttribution, type Attribution } from "@/lib/attribution";
 import { leadBudgetLabel } from "@/lib/leadBudgets";
 import {
   EMAIL_RE,
@@ -177,6 +177,8 @@ function attributionRows(a: Attribution): [string, string][] {
   if (a.utm_source || a.utm_medium)
     rows.push(["מקור / מדיום", [a.utm_source, a.utm_medium].filter(Boolean).join(" / ")]);
   if (a.search_referrer) rows.push(["מנוע חיפוש מפנה", a.search_referrer]);
+  const assistant = aiAssistantName(a.ai_referrer) ?? aiAssistantName(a.utm_source);
+  if (assistant) rows.push(["הגיע מכלי AI", assistant]);
   const clickId = a.gclid || a.gbraid || a.wbraid;
   if (clickId) rows.push(["מזהה קליק (Google Ads)", clickId]);
   return rows;

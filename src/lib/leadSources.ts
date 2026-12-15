@@ -1,4 +1,4 @@
-import { isOrganicSearchHost, type Attribution } from "@/lib/attribution";
+import { aiAssistantName, isOrganicSearchHost, type Attribution } from "@/lib/attribution";
 
 /**
  * Where a lead came from — sent with every submission and recorded in both
@@ -31,15 +31,19 @@ const ORGANIC_SEARCH_SOURCE_RE = /^(google|bing|duckduckgo|yahoo)$/i;
 
 /**
  * The sheet's "מקור" column. A paid-only landing page, ad click id or paid UTM
- * wins; organic requires a search referrer or an explicit organic UTM. Direct,
+ * wins; then a link from an AI assistant, recorded with its name ("AI · ChatGPT");
+ * organic requires a search referrer or an explicit organic UTM. Direct,
  * social and untagged traffic stay unknown instead of being called organic.
  */
-export function trafficType(source: unknown, attribution: Attribution): "ממומן" | "אורגני" | "לא ידוע" {
+export function trafficType(source: unknown, attribution: Attribution): "ממומן" | `AI · ${string}` | "אורגני" | "לא ידוע" {
   const paid =
     (typeof source === "string" && PAID_SOURCES.has(source)) ||
     Boolean(attribution.gclid || attribution.gbraid || attribution.wbraid) ||
     PAID_MEDIUM_RE.test(attribution.utm_medium ?? "");
   if (paid) return "ממומן";
+  const assistant =
+    aiAssistantName(attribution.ai_referrer) ?? aiAssistantName(attribution.utm_source);
+  if (assistant) return `AI · ${assistant}`;
   if (
     (attribution.utm_medium?.toLowerCase() === "organic" &&
       ORGANIC_SEARCH_SOURCE_RE.test(attribution.utm_source ?? "")) ||
