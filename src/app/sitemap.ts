@@ -44,6 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     entry("/", "weekly", 1, "2026-11-03"),
     entry("/services/architectural-models", "monthly", 0.9, "2026-10-22"),
+    entry("/services/urban-renewal-models", "monthly", 0.8, "2026-12-16"),
     entry("/about", "monthly", 0.7, "2026-11-06"),
     entry("/contact", "yearly", 0.6, "2026-11-05"),
     entry("/projects", "weekly", 0.9, "2026-11-03"),

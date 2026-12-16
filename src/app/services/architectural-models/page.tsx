@@ -179,6 +179,9 @@ export default function ArchitecturalModelsPage() {
                 </article>
               ))}
             </div>
+            <p className="mt-7 text-[color:var(--ink-950)]/75">
+              עובדים על פינוי־בינוי או על מתחם עירוני? <Link href="/services/urban-renewal-models" className="font-semibold text-[color:var(--gold-700)] underline underline-offset-4 hover:text-[color:var(--navy-950)]">כך בונים מודלים להתחדשות עירונית</Link>.
+            </p>
           </div>
         </section>
 
