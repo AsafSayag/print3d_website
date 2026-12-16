@@ -419,6 +419,7 @@ export const FOOTER = {
         { label: "אודות", href: "/about" },
         { label: "שירותים", href: "#services" },
         { label: "ייצור מודלים אדריכליים", href: "/services/architectural-models" },
+        { label: "מודלים להתחדשות עירונית", href: "/services/urban-renewal-models" },
         { label: "לקוחות", href: "#clients" },
         { label: "קטלוג", href: "/projects" },
       ],

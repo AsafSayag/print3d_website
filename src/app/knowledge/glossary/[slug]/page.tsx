@@ -126,6 +126,11 @@ export default async function GlossaryTermPage({ params }: { params: Params }) {
                         מדריך: <Link href={articlePath} className="font-semibold text-[color:var(--gold-700)] underline-offset-4 hover:underline">{article.title}</Link>
                       </li>
                     )}
+                    {term.slug === "urban-renewal" && (
+                      <li>
+                        השירות שלנו: <Link href="/services/urban-renewal-models" className="font-semibold text-[color:var(--gold-700)] underline-offset-4 hover:underline">מודלים להתחדשות עירונית ופינוי־בינוי</Link>
+                      </li>
+                    )}
                     {project?.href && (
                       <li>
                         דוגמה למודל שביצענו: <Link href={project.href} className="font-semibold text-[color:var(--gold-700)] underline-offset-4 hover:underline">{project.title}</Link>
