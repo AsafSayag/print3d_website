@@ -4,6 +4,7 @@ import { COLORS, CONTACT } from "@/lib/constants";
 import { JsonLd } from "@/components/JsonLd";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { CookieConsent } from "@/components/analytics/CookieConsent";
+import { Clarity } from "@/components/analytics/Clarity";
 import { CONSENT_BOOTSTRAP } from "@/components/analytics/consent";
 import { AnalyticsClickTracker } from "@/components/analytics/AnalyticsClickTracker";
 import { PageViewTracker } from "@/components/analytics/PageViewTracker";
@@ -154,6 +155,9 @@ export default function RootLayout({
             {/* GA4's automatic page view is disabled in GoogleAnalytics. */}
             <PageViewTracker />
             <CookieConsent />
+            {/* Heatmaps and session recordings; loads only when analytics
+                measurement is allowed by the same consent policy. */}
+            <Clarity />
           </>
         )}
       </body>

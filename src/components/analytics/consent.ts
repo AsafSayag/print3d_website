@@ -84,4 +84,41 @@ export function setConsent(choice: ConsentChoice): void {
     /* storage blocked — apply for this page only */
   }
   window.gtag?.("consent", "update", consentState(choice));
+  // Tools that are not Google tags (Microsoft Clarity) follow the same choice.
+  window.dispatchEvent(new CustomEvent<ConsentChoice>(CONSENT_EVENT, { detail: choice }));
+}
+
+/** Fired on `window` by setConsent, with the new choice in `detail`. */
+export const CONSENT_EVENT = "p3d:consent";
+
+/**
+ * Best guess, in the browser, of whether the visitor is in a prior-consent
+ * region (PRIOR_CONSENT_REGIONS). Google decides this for its own tags from
+ * the IP address, but non-Google tools (Clarity) get no such signal and the
+ * pages are prerendered, so the time zone is used instead. Errs on the side of
+ * prior consent: every Europe/* zone (wider than the EEA), the Atlantic islands
+ * of EEA states and Iceland, and an unknown zone all count as "yes".
+ */
+export function likelyPriorConsentRegion(): boolean {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
+    if (!tz) return true;
+    return (
+      tz.startsWith("Europe/") ||
+      ["Atlantic/Reykjavik", "Atlantic/Canary", "Atlantic/Madeira", "Atlantic/Azores", "Atlantic/Faroe"].includes(tz)
+    );
+  } catch {
+    return true;
+  }
+}
+
+/**
+ * Whether analytics measurement is allowed right now, by the same policy as
+ * CONSENT_BOOTSTRAP: a stored choice wins; with none, prior-consent regions
+ * start denied and everyone else starts granted. Browser only.
+ */
+export function analyticsAllowed(): boolean {
+  const c = readConsent();
+  if (c) return c === "granted";
+  return !likelyPriorConsentRegion();
 }

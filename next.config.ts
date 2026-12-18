@@ -59,8 +59,12 @@ const nextConfig: NextConfig = {
     // sources" button in the footer (see components/PreferredSource.tsx). It
     // needs script-src to load, connect-src to fetch the button's config, and
     // frame-src because the widget renders itself into an iframe.
+    // Microsoft Clarity (heatmaps, loaded only with analytics consent — see
+    // components/analytics/Clarity.tsx): www.clarity.ms serves the loader,
+    // scripts.clarity.ms the real collector script, and recordings are sent
+    // to *.clarity.ms and c.bing.com. img-src already allows any https host.
     const isDev = process.env.NODE_ENV !== "production";
-    const scriptSrc = `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://news.google.com${isDev ? " 'unsafe-eval'" : ""}`;
+    const scriptSrc = `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tagmanager.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://news.google.com https://www.clarity.ms https://scripts.clarity.ms${isDev ? " 'unsafe-eval'" : ""}`;
     const csp = [
       "default-src 'self'",
       scriptSrc,
@@ -76,6 +80,7 @@ const nextConfig: NextConfig = {
         "https://www.googleadservices.com https://*.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com",
         "https://*.google.com https://*.google.co.il",
         "https://news.google.com",
+        "https://*.clarity.ms https://c.bing.com",
       ].join(" "),
       "object-src 'none'",
       "base-uri 'self'",
