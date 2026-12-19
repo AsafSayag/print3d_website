@@ -68,6 +68,15 @@ const MAX_BODY_BYTES = 10 * 1024; // 10KB
 // open indefinitely. The browser waits 30s (lib/submitLead.ts), longer than both.
 const EMAIL_TIMEOUT_MS = 10_000;
 const SHEET_TIMEOUT_MS = 25_000;
+// The routing check before campaign and partner leads gets its own, shorter
+// limit, so a slow check can't eat into the time the write itself needs.
+const SHEET_CHECK_TIMEOUT_MS = 10_000;
+// When the sheet can't route a lead to its own tab, the lead goes to the first
+// tab and the project note starts with this mark.
+const SHEET_FALLBACK_MARK = {
+  campaign: "ליד מדף הקמפיין הממומן",
+  partners: "פנייה לתוכנית השותפים",
+} as const;
 
 // Best-effort in-memory rate limit: caps repeat submissions from the same IP.
 // Only shared across requests that land on the same warm serverless instance
@@ -296,32 +305,47 @@ async function appendToSheet(lead: {
     : lead.source === LEAD_SOURCES.lp_sales_model
       ? "campaign"
       : null;
-  const signal = AbortSignal.timeout(SHEET_TIMEOUT_MS);
+  // Older deployments write every POST to the first tab. Ask first; if the
+  // webhook can't route this lead type (or doesn't answer), the lead still goes
+  // to the first tab, marked with where it came from, so no lead is lost.
+  let routed = false;
   if (leadType) {
-    // Older deployments write every POST to the first tab. Check support
-    // before sending a campaign or partner lead to the webhook.
-    const readiness = await fetch(webhook, { signal, cache: "no-store" });
-    const capabilities = await readiness.json().catch(() => null);
-    const supported = leadType === "partners"
-      ? capabilities?.partnerLeads === true
-      : capabilities?.campaignLeads === true;
-    if (!readiness.ok || !supported) {
-      throw new Error(`Sheet webhook does not support ${leadType} routing`);
+    try {
+      const readiness = await fetch(webhook, {
+        signal: AbortSignal.timeout(SHEET_CHECK_TIMEOUT_MS),
+        cache: "no-store",
+      });
+      const capabilities = await readiness.json().catch(() => null);
+      routed = readiness.ok && (leadType === "partners"
+        ? capabilities?.partnerLeads === true
+        : capabilities?.campaignLeads === true);
+    } catch (err) {
+      console.warn(`[lead] sheet routing check failed for ${leadType}:`, err);
+    }
+    if (!routed) {
+      console.warn(`[lead] sheet webhook can't route ${leadType} leads; writing to the first tab`);
     }
   }
+  const fallbackMark = leadType && !routed ? `[${SHEET_FALLBACK_MARK[leadType]}]` : "";
 
   // Attribution is flattened to top-level fields (gclid, utm_campaign, …) so
   // the Apps Script reads them like any other column — see LEADS_SETUP.md.
   const { attribution, ...rest } = lead;
+  const fields = {
+    ...rest,
+    ...(fallbackMark && { project: [fallbackMark, rest.project].filter(Boolean).join("\n") }),
+    ...attribution,
+    ...(routed && leadType && { leadType }),
+  };
   const row = Object.fromEntries(
-    Object.entries({ ...rest, ...attribution, ...(leadType && { leadType }) }).map(([key, value]) => [
+    Object.entries(fields).map(([key, value]) => [
       key,
       typeof value === "string" ? sheetSafe(value) : value,
     ]),
   );
   const res = await fetch(webhook, {
     method: "POST",
-    signal,
+    signal: AbortSignal.timeout(SHEET_TIMEOUT_MS),
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(row),
   });
@@ -330,7 +354,7 @@ async function appendToSheet(lead: {
     const detail = await res.text().catch(() => "");
     throw new Error(`Sheet webhook responded ${res.status}: ${detail}`);
   }
-  if (leadType) {
+  if (routed) {
     const result = await res.json().catch(() => null);
     if (result?.ok !== true || result?.leadType !== leadType) {
       throw new Error(`Sheet webhook did not confirm ${leadType} routing`);
