@@ -23,9 +23,11 @@ export const LP_META = {
 } as const;
 
 export const LP_HERO = {
-  /** Names the product, not one kind of buyer — an "only for sales offices"
-   *  line made everyone without one feel the page wasn't for them. */
-  eyebrow: "מודלים אדריכליים פיזיים לפרויקטי נדל״ן",
+  /** Names who it is for: paid search also brings students and private
+   *  buyers looking for an "architectural model", and the page has to tell
+   *  them in the first line that it is a product for real-estate developers
+   *  and their marketing offices (Asaf, 20/12/2026). */
+  eyebrow: "מודלים אדריכליים פיזיים ליזמי נדל״ן ומשרדי שיווק",
   /** One sentence over two lines; the second (accented) line is the payoff. */
   titleTop: "תנו למודל",
   titleBottom: "למכור בשבילכם",
@@ -56,6 +58,9 @@ export const LP_GATE = {
   question: "מה סדר גודל התקציב למודל?",
   hint: "שאלה אחת, ואז משאירים פרטים.",
   formTitle: "מעולה. לאן לחזור אליכם?",
+  /** Label of the form's free-text note on this page: asks for the company
+   *  and project, which screens and prepares the call. */
+  noteLabel: "שם החברה והפרויקט",
   budgetLabel: "תקציב:",
   change: "שינוי",
 } as const;

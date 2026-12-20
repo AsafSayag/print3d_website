@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { LeadForm } from "@/components/ui/LeadForm";
 import { LEAD_BUDGETS, type LeadBudget } from "@/lib/leadBudgets";
+import { trackEvent } from "@/lib/analyticsClient";
 import { LP_GATE, LP_LOCATION, LP_THANK_YOU_PATH } from "../content";
 
 const BUDGET_IDS = Object.keys(LEAD_BUDGETS) as LeadBudget[];
@@ -32,6 +33,12 @@ export function LpQualifier() {
   const choose = (next: LeadBudget | null) => {
     answered.current = true;
     setBudget(next);
+    if (next) {
+      // GA4 directly, and the campaign's GTM container (dataLayer event), so
+      // Google Ads can count the step as a secondary conversion.
+      trackEvent("budget_select", { budget: next, location: LP_LOCATION });
+      window.dataLayer?.push({ event: "lp_budget_select", budget: next });
+    }
   };
 
   if (budget === null) {
@@ -72,6 +79,7 @@ export function LpQualifier() {
           source="lp_sales_model"
           emailOptional
           budget={budget}
+          noteLabel={LP_GATE.noteLabel}
           successRedirectPath={LP_THANK_YOU_PATH}
         />
       </div>
