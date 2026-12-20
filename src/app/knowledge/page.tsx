@@ -74,9 +74,6 @@ export default function KnowledgePage() {
         breadcrumbs={breadcrumbs}
         faq={HUB_FAQ}
       />
-      <a href="#main" className="skip-link">
-        דלגו לתוכן הראשי
-      </a>
       <Header />
       <main id="main" className="flex-1">
         <KnowledgeHub

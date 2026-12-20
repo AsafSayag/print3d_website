@@ -35,7 +35,7 @@ export function Gallery({ items, alt }: { items: GalleryItem[]; alt: string }) {
               onClick={() => setLightbox(i)}
               aria-label={isVideo ? "הפעלת סרטון" : `הגדלת תמונה ${i + 1}`}
               style={ratio ? { aspectRatio: ratio } : undefined}
-              className={`group relative overflow-hidden rounded-2xl border border-[color:var(--navy-800)]/10 focus-visible:outline-none ${
+              className={`group relative overflow-hidden rounded-2xl border border-[color:var(--navy-800)]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold-500)] ${
                 ratio ? "" : "aspect-[3/4]"
               }`}
             >

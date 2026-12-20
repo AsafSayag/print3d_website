@@ -34,6 +34,8 @@ type Props = {
   centerOnMobile?: boolean;
   /** Center the hero copy at every breakpoint (the catalog's title). */
   center?: boolean;
+  /** Phones get the still only (no background clip), as on /contact. */
+  posterOnlyOnMobile?: boolean;
 };
 
 /**
@@ -53,6 +55,7 @@ export function BrightHero({
   hideEyebrow,
   centerOnMobile,
   center,
+  posterOnlyOnMobile,
 }: Props) {
   return (
     <section
@@ -65,6 +68,7 @@ export function BrightHero({
         posterVariants={video.posterVariants}
         sources={video.sources}
         priority
+        posterOnlyOnMobile={posterOnlyOnMobile}
       />
 
       {/* Bright overlays for the black-copy treatment */}

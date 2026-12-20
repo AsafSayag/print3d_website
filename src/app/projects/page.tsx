@@ -45,6 +45,7 @@ export default function PortfolioPage() {
           hideBreadcrumbs
           hideEyebrow
           center
+          posterOnlyOnMobile
         />
         {/* Intro + showcase share ONE continuous ambient surface so the
             background flows seamlessly between them. The luminous seam line was

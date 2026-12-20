@@ -10,6 +10,7 @@ import { AnalyticsClickTracker } from "@/components/analytics/AnalyticsClickTrac
 import { PageViewTracker } from "@/components/analytics/PageViewTracker";
 import { AttributionCapture } from "@/components/analytics/AttributionCapture";
 import { AccessibilityWidget } from "@/components/ui/AccessibilityWidget";
+import { AmbientVideoGuard } from "@/components/ui/AmbientVideoGuard";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { InPageAnchorScroll } from "@/components/ui/InPageAnchorScroll";
 import { REVEAL_BOOTSTRAP } from "@/components/ui/Reveal";
@@ -127,6 +128,11 @@ export default function RootLayout({
       className={`${openSans.variable} ${assistant.variable} h-full`}
     >
       <body className="min-h-full flex flex-col">
+        {/* Keyboard users jump past the header on every page (WCAG 2.4.1);
+            every page renders <main id="main">. */}
+        <a href="#main" className="skip-link">
+          דלגו לתוכן הראשי
+        </a>
         {/* Scroll-reveal bootstrap — a plain inline <script> (not next/script,
             whose inline App Router scripts only run once the Next runtime has
             loaded) so it executes while the HTML is still parsing, before any
@@ -144,6 +150,7 @@ export default function RootLayout({
         {children}
         <FloatingWhatsApp />
         <AccessibilityWidget />
+        <AmbientVideoGuard />
         {/* Independent of GA: the lead form records the ad click id / UTMs
             even where no analytics ID is configured. */}
         <AttributionCapture />

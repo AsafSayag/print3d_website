@@ -199,9 +199,16 @@ export function ScrollSequence() {
     // and they aren't looking at the sequence anyway. A short idle beat after
     // `load` keeps the frame fetch from spiking the connection the instant it
     // frees up. The whole fallback is torn down if `start` already ran.
+    // Phones and Save Data skip this fallback entirely: there the ~2MB of frames
+    // would be paid on a cellular link by a visitor who may never scroll. The
+    // first scroll (or the section nearing view) still starts the preload, a
+    // full viewport before the sequence is reached.
+    const saveData = !!(navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection?.saveData;
+    const blindPreload = !isMobile && !saveData;
     let startTimer = 0;
     const scheduleFallback = () => {
-      if (cancelled) return;
+      if (cancelled || !blindPreload) return;
       startTimer = window.setTimeout(start, SEQUENCE.preloadDelayMs);
     };
     if (document.readyState === "complete") {

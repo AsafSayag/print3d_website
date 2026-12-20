@@ -80,9 +80,6 @@ export default async function GlossaryTermPage({ params }: { params: Params }) {
     <>
       <JsonLdScript data={definedTerm} />
       <JsonLdScript data={breadcrumbListSchema(breadcrumbs)} />
-      <a href="#main" className="skip-link">
-        דלגו לתוכן הראשי
-      </a>
       <Header />
       <main id="main" className="flex-1">
         <section className="surface-white pt-[104px] md:pt-32">
