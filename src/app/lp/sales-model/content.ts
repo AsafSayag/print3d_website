@@ -1,7 +1,7 @@
 /**
  * Copy for the paid-traffic landing page (/lp/sales-model).
  *
- * The page is deliberately short: hero with the budget screening question,
+ * The page is deliberately short: hero with the project-goal screening question,
  * client logos, four numbers, the project carousel and one closing line.
  *
  * Everything factual here is taken from claims the site already makes
@@ -52,17 +52,21 @@ export const LP_HERO = {
   },
 } as const;
 
-/** The screening step in the hero (LpQualifier): one budget question before
- *  any contact details. The brackets themselves live in lib/leadBudgets.ts. */
+/** The screening step in the hero (LpQualifier): states the minimum budget,
+ *  then asks what the project is for, before any contact details. A budget
+ *  question was dropped because developers rarely know the model's budget up
+ *  front (Asaf, 20/12/2026). The goals themselves live in lib/leadGoals.ts. */
 export const LP_GATE = {
-  question: "מה סדר גודל התקציב למודל?",
-  hint: "שאלה אחת, ואז משאירים פרטים.",
+  minimum: "תקציב מודל מתחיל ב־20,000 ₪",
+  question: "מה מטרת הפרויקט?",
   formTitle: "מעולה. לאן לחזור אליכם?",
-  /** Label of the form's free-text note on this page: asks for the company
-   *  and project, which screens and prepares the call. */
-  noteLabel: "שם החברה והפרויקט",
-  budgetLabel: "תקציב:",
+  goalLabel: "מטרה:",
   change: "שינוי",
+  /** Label of the form's note: asks for the company and project, which
+   *  screens and prepares the call. */
+  noteLabel: "שם החברה והפרויקט",
+  /** The note's label after "other", where it becomes required. */
+  noteLabelOther: "ספרו בקצרה על הפרויקט ועל החברה",
 } as const;
 
 /** Same four figures as the homepage BUSINESS_VALUE module. Framed as what

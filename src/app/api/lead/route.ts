@@ -3,6 +3,7 @@ import { checkBotId } from "botid/server";
 import { LEAD_SOURCES, leadSourceLabel, trafficType } from "@/lib/leadSources";
 import { aiAssistantName, sanitizeAttribution, type Attribution } from "@/lib/attribution";
 import { leadBudgetLabel } from "@/lib/leadBudgets";
+import { leadGoalLabel } from "@/lib/leadGoals";
 import {
   EMAIL_RE,
   LEAD_LIMITS,
@@ -53,6 +54,8 @@ type LeadPayload = {
   attribution?: unknown;
   /** Budget bracket id from the landing page's screening question (see lib/leadBudgets.ts). */
   budget?: unknown;
+  /** Project goal id from the landing page's screening question (see lib/leadGoals.ts). */
+  goal?: unknown;
   /** Honeypot — real visitors never see or fill this field. Renamed from
    *  `company`, which browser autofill filled for visitors with a saved
    *  company name, silently dropping their lead. */
@@ -430,8 +433,15 @@ export async function POST(request: NextRequest) {
   // The landing page asks for a budget bracket before the contact details.
   // The bracket leads the project note, so it reaches both channels (email and
   // sheet) without a new sheet column.
+  // It now asks for the project's goal instead (lib/leadGoals.ts); budget is
+  // still read so a page cached from before the change keeps working.
+  const goalLabel = leadGoalLabel(body.goal);
   const budgetLabel = leadBudgetLabel(body.budget);
-  const project = [budgetLabel && `תקציב רצוי: ${budgetLabel}`, projectNote]
+  const project = [
+    goalLabel && `מטרת הפרויקט: ${goalLabel}`,
+    budgetLabel && `תקציב רצוי: ${budgetLabel}`,
+    projectNote,
+  ]
     .filter(Boolean)
     .join("\n");
   // One consistent format in the email and the sheet, however it was typed.

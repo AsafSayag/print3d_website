@@ -1,6 +1,7 @@
 import type { LeadSource } from "./leadSources";
 import type { Attribution } from "./attribution";
 import type { LeadBudget } from "./leadBudgets";
+import type { LeadGoal } from "./leadGoals";
 
 export type Lead = {
   name: string;
@@ -13,6 +14,8 @@ export type Lead = {
   attribution?: Attribution;
   /** Budget bracket picked on the landing page — see lib/leadBudgets.ts. */
   budget?: LeadBudget;
+  /** Project goal picked on the landing page — see lib/leadGoals.ts. */
+  goal?: LeadGoal;
   /** Honeypot — must stay empty. Real visitors never see or fill this field. */
   hp?: string;
 };

@@ -12,6 +12,7 @@ import { EMAIL_RE, LEAD_LIMITS, normalizeIsraeliPhone } from "@/lib/leadValidati
 import { ThankYouModal } from "./ThankYouModal";
 import type { LeadSource } from "@/lib/leadSources";
 import type { LeadBudget } from "@/lib/leadBudgets";
+import type { LeadGoal } from "@/lib/leadGoals";
 
 type FieldKey = "name" | "phone" | "email" | "project";
 type Errors = Partial<Record<FieldKey, string>>;
@@ -22,6 +23,7 @@ const SLOW_AFTER_MS = 8_000;
 function validate(
   values: { name: string; phone: string; email: string; project: string },
   emailOptional: boolean,
+  noteRequired = false,
 ): Errors {
   const errors: Errors = {};
   const name = values.name.trim();
@@ -34,7 +36,8 @@ function validate(
   const email = values.email.trim();
   if (!(emailOptional && !email) && (!EMAIL_RE.test(email) || email.length > LEAD_LIMITS.emailMax))
     errors.email = "נא להזין כתובת אימייל תקינה";
-  if (values.project.trim().length > LEAD_LIMITS.projectMax)
+  if (noteRequired && !values.project.trim()) errors.project = "נא לפרט בקצרה על הפרויקט";
+  else if (values.project.trim().length > LEAD_LIMITS.projectMax)
     errors.project = `התיאור ארוך מדי (עד ${LEAD_LIMITS.projectMax.toLocaleString("he-IL")} תווים)`;
   return errors;
 }
@@ -56,6 +59,8 @@ export function LeadForm({
   emailOptional = false,
   successRedirectPath,
   budget,
+  goal,
+  noteRequired = false,
   noteLabel = CONTACT_CTA.fields.project,
   submitLabel = CONTACT_CTA.submit,
 }: {
@@ -72,6 +77,10 @@ export function LeadForm({
   successRedirectPath?: string;
   /** Budget bracket already picked in a screening step, recorded with the lead. */
   budget?: LeadBudget;
+  /** Project goal already picked in a screening step, recorded with the lead. */
+  goal?: LeadGoal;
+  /** The project note must be filled (e.g. the visitor picked "other"). */
+  noteRequired?: boolean;
   noteLabel?: string;
   submitLabel?: string;
 }) {
@@ -122,7 +131,7 @@ export function LeadForm({
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const found = validate(values, emailOptional);
+    const found = validate(values, emailOptional, noteRequired);
     setErrors(found);
     if (Object.keys(found).length > 0) {
       // Take the visitor straight to the first problem — on a phone the error
@@ -135,7 +144,7 @@ export function LeadForm({
     setSlow(false);
     const slowTimer = window.setTimeout(() => setSlow(true), SLOW_AFTER_MS);
     try {
-      await submitLead({ ...values, source, budget, attribution: readAttribution() });
+      await submitLead({ ...values, source, budget, goal, attribution: readAttribution() });
       // Only a lead that actually reached the intake endpoint counts as a
       // submission — a failed POST leaves the visitor on the form, retrying.
       trackEvent("form_submit", { form_name: formName, location });
@@ -233,8 +242,13 @@ export function LeadForm({
       />
       <div className="sm:col-span-2">
         <label htmlFor={ids.project} className="block mb-2 text-sm font-semibold text-white/85">
-          {noteLabel}{" "}
-          <span className="font-normal text-white/60">(רשות)</span>
+          {noteLabel}
+          {!noteRequired && (
+            <>
+              {" "}
+              <span className="font-normal text-white/60">(רשות)</span>
+            </>
+          )}
         </label>
         <textarea
           id={ids.project}
@@ -244,6 +258,8 @@ export function LeadForm({
           // Same cap the server enforces, so a long description can no longer
           // pass the form and then fail at the endpoint with a generic error.
           maxLength={LEAD_LIMITS.projectMax}
+          required={noteRequired}
+          aria-required={noteRequired || undefined}
           aria-invalid={!!errors.project}
           aria-describedby={`${ids.project}-count${errors.project ? ` ${ids.project}-err` : ""}`}
           className="w-full rounded-xl bg-white/[0.06] border border-white/20 px-4 py-3.5 text-white placeholder-white/30 outline-none transition-all duration-200 focus:border-[color:var(--gold-400)] focus:bg-white/[0.09] focus:ring-2 focus:ring-[color:var(--gold-500)]/30"

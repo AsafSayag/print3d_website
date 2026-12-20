@@ -90,11 +90,11 @@ export type AnalyticsParams = {
   /** A form was submitted and the submission succeeded. */
   form_submit: { form_name: string; location: string };
   /**
-   * A budget bracket was picked in the campaign landing page's screening
-   * question — the step before the lead form. `budget` is the bracket's id
-   * from lib/leadBudgets.ts (e.g. `"50k_100k"`), never free text.
+   * A project goal was picked in the campaign landing page's screening
+   * question — the step before the lead form. `goal` is the goal's id from
+   * lib/leadGoals.ts (e.g. `"new_building"`), never free text.
    */
-  budget_select: { budget: string; location: string };
+  project_goal_select: { goal: string; location: string };
 };
 
 export type AnalyticsEventName = keyof AnalyticsParams;

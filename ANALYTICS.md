@@ -20,7 +20,7 @@
 | `phone_click` | לחיצה על מספר טלפון |
 | `form_start` | תחילת מילוי טופס |
 | `form_submit` | שליחת טופס שהתקבלה בשרת |
-| `budget_select` | בחירת טווח תקציב בשאלת הסינון של דף הקמפיין (לפני הטופס). נשלח גם כאירוע `lp_budget_select` ל־dataLayer של GTM |
+| `project_goal_select` | בחירת מטרת הפרויקט בשאלת הסינון של דף הקמפיין (לפני הטופס). נשלח גם כאירוע `lp_goal_select` ל־dataLayer של GTM |
 | `project_view` | צפייה בפרויקט |
 | `article_view` | צפייה במאמר |
 

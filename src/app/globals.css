@@ -2802,8 +2802,8 @@ html.a11y-motion .a11y-panel {
 
 /* ---------- Screening question (LpQualifier) ----------
    A dark-glass panel in the hero, where the CTAs used to be. It holds one
-   step at a time: the budget question, then either the lead form or the
-   "not a fit" line. The shared LeadForm is styled for dark surfaces, so it
+   step at a time: the minimum budget and the project-goal question, then
+   the lead form. The shared LeadForm is styled for dark surfaces, so it
    sits here as is. */
 .lp-gate {
   /* Anchor target of every CTA on the page — clear of the fixed header. */
@@ -2873,6 +2873,17 @@ html.a11y-motion .a11y-panel {
 @media (min-width: 640px) {
   .lp-gate-options { grid-template-columns: repeat(3, 1fr); }
   .lp-gate-option { padding-inline: 0.4rem; font-size: 1rem; white-space: nowrap; }
+}
+/* Four goals: two per row from tablet up, text may wrap. */
+@media (min-width: 640px) {
+  .lp-gate-options--four { grid-template-columns: repeat(2, 1fr); }
+  .lp-gate-options--four .lp-gate-option { white-space: normal; padding-inline: 0.8rem; }
+}
+.lp-gate-minimum {
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--gold-400);
 }
 .lp-gate-option:hover {
   background: rgba(255, 255, 255, 0.16);
