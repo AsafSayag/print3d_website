@@ -79,6 +79,7 @@ export function LpQualifier() {
           source="lp_sales_model"
           emailOptional
           budget={budget}
+          noteLabel={LP_GATE.noteLabel}
           successRedirectPath={LP_THANK_YOU_PATH}
         />
       </div>
