@@ -212,7 +212,7 @@ export function ProjectHighlights() {
                   tabIndex={i >= PORTFOLIO_PROJECTS.length ? -1 : undefined}
                   aria-label={`${p.title} — לצפייה בעמוד הפרויקט`}
                   draggable={false}
-                  className="absolute inset-0 z-10 rounded-2xl ring-[color:var(--gold-400)]/0 transition group-hover:ring-2 focus-visible:outline-none focus-visible:ring-2"
+                  className="absolute inset-0 z-10 rounded-2xl ring-[color:var(--gold-400)]/0 transition group-hover:ring-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold-400)]"
                 />
               )}
             </div>

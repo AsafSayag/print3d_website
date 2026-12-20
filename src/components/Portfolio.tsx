@@ -353,7 +353,7 @@ export function Portfolio() {
                   <Link
                     href={p.href}
                     aria-label={`${p.title} — לצפייה בעמוד הפרויקט`}
-                    className="absolute inset-0 z-10 rounded-2xl ring-[#d9e2ec]/0 transition group-hover:ring-2 focus-visible:outline-none focus-visible:ring-2"
+                    className="absolute inset-0 z-10 rounded-2xl ring-[#d9e2ec]/0 transition group-hover:ring-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d9e2ec]"
                   />
                 )}
               </div>

@@ -22,7 +22,7 @@ export function ProjectView({ hero, heroSlides, imageAlt, galleryItems, specBg, 
   related: Project[];
 }) {
   return (
-    <main>
+    <main id="main">
       {/* Hero — full-bleed image slider with manual arrows + auto-advance. */}
       <HeroSlider
         slides={heroSlides}
