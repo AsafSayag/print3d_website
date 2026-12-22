@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "./ui/Logo";
 import { GlassButton } from "./ui/GlassButton";
 import { PreferredSource } from "./PreferredSource";
+import { AsdCredit } from "./AsdCredit";
 import { CONTACT, SOCIAL_PROFILES } from "@/lib/constants";
 import { analyticsAttrs } from "@/lib/analytics";
 import { FOOTER } from "@/lib/content";
@@ -167,9 +168,8 @@ export function Footer({
         </div>
 
         {/* Builder signature — the site's final line, centered on every page. */}
-        <div className="mt-8 text-center text-xs text-white/60" dir="rtl">
-          נבנה על ידי{" "}
-          <span className="text-white/70" dir="ltr">Asaf Sayag</span>
+        <div className="mt-4 text-white/70">
+          <AsdCredit site="print3d" tone="dark" />
         </div>
       </div>
     </footer>
