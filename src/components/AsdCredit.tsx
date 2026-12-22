@@ -17,7 +17,7 @@ export function AsdCredit({ site, tone = "dark", lang = "he" }: Props) {
       <a
         href={href}
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
         className={styles.credit}
         aria-label={
           he
