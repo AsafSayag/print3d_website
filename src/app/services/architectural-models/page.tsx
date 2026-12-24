@@ -15,9 +15,9 @@ import { PORTFOLIO_PROJECTS } from "@/lib/portfolioContent";
 import { absoluteUrl, organizationRef } from "@/lib/schema";
 
 const path = "/services/architectural-models";
-const title = "ייצור מודלים אדריכליים בהדפסת תלת־ממד";
+const title = "בניית מודלים אדריכליים ליזמים ולאדריכלים";
 const description =
-  "תכנון וייצור מודלים אדריכליים בהדפסת תלת־ממד ובגימור ידני ליזמי נדל״ן, אדריכלים ורשויות. קני מידה, חומרים, תהליך ודוגמאות לפרויקטים.";
+  "בניית מודלים אדריכליים ליזמים, לאדריכלים ולמשרדי מכירות: תכנון, ייצור בהדפסת תלת־ממד, גימור ידני, תאורה, הובלה והצבה. תהליך, קני מידה ופרויקטים.";
 
 export const metadata: Metadata = buildPageMeta({ title, description, path });
 
@@ -26,11 +26,19 @@ const breadcrumbs: Crumb[] = [
   { label: title },
 ];
 
-const projectIds = ["avisror-sde-dov", "levinstein", "beit-hakerem", "dafna-tidhar", "gindi-colors", "sarfati-arnona-migrash-12"];
+const projectIds = ["gindi-colors", "avisror-sde-dov", "levinstein", "beit-hakerem", "dafna-tidhar", "sarfati-arnona-migrash-12"];
 const projects = projectIds.flatMap((id) => {
   const project = PORTFOLIO_PROJECTS.find((item) => item.id === id);
   return project?.href ? [project] : [];
 });
+
+const includes = [
+  { title: "תכנון", text: "עוברים על התוכניות והקבצים, מגדירים מה חשוב להמחיש, בוחרים קנה מידה ומכינים את הקבצים לייצור." },
+  { title: "ייצור", text: "מבנים, חזיתות ופרטים קטנים מיוצרים בהדפסת תלת־ממד. בסיסים, טופוגרפיה וחלקים גדולים מיוצרים ב־CNC ובחיתוך לייזר." },
+  { title: "גימור", text: "הרכבה, שיוף וצביעה בעבודת יד, התקנת חלונות ושילוב צמחייה, דמויות וכלי רכב." },
+  { title: "תאורה", text: "לפי הצורך משלבים תאורת LED בדירות ובחללים הציבוריים, לצד תאורת סביבה ורחוב." },
+  { title: "הובלה והצבה", text: "אריזה, הובלה והצבה של המודל בכל נקודה בארץ, עם מעמד תצוגה וכיסוי פרספקס במידת הצורך." },
+] as const;
 
 const useCases = [
   {
@@ -38,12 +46,16 @@ const useCases = [
     text: "הצגה מוחשית של המבנים, הפיתוח והסביבה כדי שרוכשים יוכלו להבין את הפרויקט במבט אחד.",
   },
   {
-    title: "מודלים לתצוגה ומשקיעים",
-    text: "מודל שמציג את הרעיון האדריכלי בלובי, במשרד או בפגישה עם שותפים ומשקיעים.",
+    title: "מודלים למשקיעים",
+    text: "מודל שהופך תוכנית מורכבת לפרויקט שקל להציג ולהבין בפגישה עם שותפים, משקיעים וגופים מממנים.",
   },
   {
-    title: "מודלים עירוניים ותכנוניים",
-    text: "המחשת תוכניות, מתחמים ומבני ציבור לצד ההקשר שלהם לסביבה העירונית.",
+    title: "מודלים לוועדות תכנון",
+    text: "המחשת תוכניות, מתחמים ומבני ציבור לצד ההקשר שלהם לסביבה העירונית, עם דגש על דיוק נפחי וקנה מידה.",
+  },
+  {
+    title: "מודלים לתחרויות ולתערוכות",
+    text: "מודל תצוגה שמציג מבנה או רעיון אדריכלי בהגשה לתחרות, בתערוכה, בכנס או בלובי של החברה.",
   },
 ] as const;
 
@@ -63,8 +75,28 @@ const questions = [
     a: "קנה המידה נקבע לפי גודל הפרויקט, המקום שבו המודל יוצג ורמת הפירוט שחשובה לכם. מודל של מגדל יחיד ומודל של שכונה שלמה דורשים בחירה שונה.",
   },
   {
-    q: "כמה זמן לוקח לייצר מודל אדריכלי?",
-    a: "משך הייצור תלוי בהיקף הפרויקט, במורכבות המודל ובמוכנות הקבצים. אחרי שנראה את החומרים והדרישות נוכל לתת הערכת זמן לפרויקט הספציפי.",
+    q: "כמה זמן לוקחת בניית מודל אדריכלי?",
+    a: "משך הייצור תלוי בהיקף הפרויקט, במורכבות המודל ובמוכנות הקבצים. מודלים קטנים ופשוטים יכולים להיות מוכנים בתוך ימים ספורים, מודלים בינוניים דורשים בדרך כלל מספר שבועות, ומתחמים גדולים ומורכבים יכולים להימשך יותר. אחרי שנראה את החומרים והדרישות נוכל לתת הערכת זמן לפרויקט הספציפי.",
+  },
+  {
+    q: "ממה מושפע המחיר של מודל אדריכלי?",
+    a: "מגודל הפרויקט, מקנה המידה, מרמת הפירוט, מסוגי החומרים והטכנולוגיות, ומתוספות כמו תאורה, מעמד תצוגה וחלקים נשלפים. לכן אין מחיר אחיד, וכל הצעה נבנית לפי הפרויקט.",
+  },
+  {
+    q: "האם כל המודל מיוצר בהדפסת תלת מימד?",
+    a: "לא. הדפסת מודלים בתלת מימד מתאימה למבנים, לחזיתות ולפרטים קטנים, אבל ברוב המודלים משלבים אותה עם CNC, חיתוך לייזר וגימור ידני, כדי שכל חלק ייוצר בשיטה שמתאימה לו.",
+  },
+  {
+    q: "אפשר לשלב תאורה במודל?",
+    a: "כן. אנחנו משלבים תאורת LED פנימית בדירות ובחללים הציבוריים, וגם תאורת סביבה ורחוב. את התאורה מתכננים מראש, יחד עם שאר פרטי המודל.",
+  },
+  {
+    q: "האם אתם מובילים ומציבים את המודל?",
+    a: "כן. השירות כולל אריזה, הובלה והצבה עד משרד המכירות בכל נקודה בארץ, לצד מעמד תצוגה וכיסוי פרספקס במידת הצורך.",
+  },
+  {
+    q: "מה קורה אם התכנון משתנה במהלך הייצור?",
+    a: "אנחנו עובדים בשלבים עם נקודות אישור מוגדרות. שינויים קלים לפני שלב הייצור בפועל מתבצעים ללא עלות נוספת. שינוי מהותי אחרי שהחלה ההרכבה מתומחר בנפרד ובתיאום מראש.",
   },
 ] as const;
 
@@ -95,13 +127,13 @@ export default function ArchitecturalModelsPage() {
               <Breadcrumbs items={breadcrumbs} className="mb-9 text-sm" />
               <p className="eyebrow mb-4 text-[color:var(--steel-300)]">הדפסת תלת־ממד וגימור ידני</p>
               <h1 id="service-title" className="h1 heading-accent max-w-xl text-balance text-white">
-                ייצור מודלים אדריכליים למשרדי מכירות, למשקיעים ולוועדות תכנון
+                בניית מודלים אדריכליים לפרויקטי נדל״ן
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/75">
-                אנחנו מתכננים ומייצרים מודלים אדריכליים פיזיים עבור יזמים, חברות בנייה, אדריכלים ורשויות. כל מודל מותאם לפרויקט, למקום שבו יציגו אותו ולאנשים שצריכים להבין אותו.
+                בניית מודלים אדריכליים פיזיים ליזמים, לאדריכלים ולמשרדי מכירות. כל מודל מותאם לפרויקט, למקום שבו יציגו אותו ולאנשים שצריכים להבין אותו.
               </p>
               <p className="mt-3 max-w-xl leading-relaxed text-white/70">
-                מבני המודל מיוצרים גם בהדפסת תלת־ממד, ולאחר מכן מורכבים ומקבלים גימור ידני, תאורה ופרטי סביבה לפי הצורך.
+                אנחנו מלווים את המודל מהתוכניות ועד ההצבה: תכנון, ייצור בהדפסת תלת־ממד, גימור ידני, תאורה ופרטי סביבה. שלחו תוכניות או תיאור קצר, ונחזור עם הצעת מחיר ולוח זמנים תוך יום עסקים.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <GlassButton href="#service-contact" variant="primary" {...analyticsAttrs("cta_click", { cta_name: "quote_request", location: "service_hero" })}>
@@ -129,31 +161,6 @@ export default function ArchitecturalModelsPage() {
           </div>
         </section>
 
-        <section className="surface-white py-10 sm:py-14" aria-labelledby="service-depth">
-          <div className="container-x">
-            <details className="group rounded-2xl border border-[color:var(--navy-950)]/10 bg-[color:var(--ice-050)] p-6 sm:p-8">
-              <summary id="service-depth" className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-[color:var(--navy-950)] transition-colors hover:text-[color:var(--gold-700)] [&::-webkit-details-marker]:hidden">
-                עוד על הדפסה, קני מידה ותמחור
-                <span aria-hidden className="text-2xl text-[color:var(--gold-700)] group-open:rotate-45">+</span>
-              </summary>
-              <div className="mt-6 grid gap-6 text-[color:var(--ink-950)]/75 lg:grid-cols-3">
-                <div>
-                  <h3 className="font-semibold text-[color:var(--navy-950)]">איך מייצרים את המודל?</h3>
-                  <p className="mt-2 leading-relaxed">הייצור משלב הדפסת תלת־ממד של מבנים ופרטים אדריכליים עם עבודת הרכבה וגימור ידנית. לפי אופי הפרויקט אפשר לשלב פרספקס, עץ, PVC, צבע, צמחייה ותאורה. שיטת הייצור והחומרים נקבעים אחרי בדיקת התוכניות והמקום שבו המודל יוצג.</p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-[color:var(--navy-950)]">איזה קנה מידה מתאים?</h3>
-                  <p className="mt-2 leading-relaxed">בפרויקטים המוצגים באתר יש מודלים בקני מידה כמו 1:75 ו־1:100 לבניינים, ו־1:200 עד 1:1000 למתחמים גדולים יותר. הבחירה תלויה בגודל השטח, במקום הפיזי לתצוגה ובפרטים שחשוב להראות. נבדוק יחד מה נשאר קריא גם מרחוק וגם מקרוב.</p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-[color:var(--navy-950)]">מה משפיע על מחיר וזמן הייצור?</h3>
-                  <p className="mt-2 leading-relaxed">ההיקף הפיזי, קנה המידה, רמת הפירוט, מספר המבנים, מורכבות הסביבה, תאורה, מעמד תצוגה ומוכנות הקבצים משפיעים על ההצעה. אין מחיר או זמן אחיד לכל פרויקט; אחרי קבלת התוכניות, מועד ההצבה והדרישות נוכל להציע היקף עבודה ולוח זמנים שמתאימים למודל שלכם.</p>
-                </div>
-              </div>
-            </details>
-          </div>
-        </section>
-
         <section className="surface-white py-16 sm:py-20" aria-labelledby="service-answer">
           <div className="container-x grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <div>
@@ -161,8 +168,15 @@ export default function ArchitecturalModelsPage() {
               <h2 id="service-answer" className="h2 heading-accent max-w-md text-balance">מה כולל ייצור מודל אדריכלי?</h2>
             </div>
             <div className="border-r-2 border-[color:var(--gold-500)] pr-6 text-lg leading-relaxed text-[color:var(--ink-950)]/75 sm:pr-8">
-              <p>מודל אדריכלי הוא ייצוג פיזי בקנה מידה של מבנה, מתחם או תוכנית. כדי לייצר אותו בוחנים את התוכניות, מגדירים מה חשוב להמחיש, בוחרים קנה מידה, מייצרים את החלקים ומסיימים בהרכבה ובגימור.</p>
-              <p className="mt-4">התוצאה נותנת למבקרים דרך לראות יחד את הפרויקט, את הפרטים שלו ואת הקשר שלו לסביבה.</p>
+              <p>מודל אדריכלי, או דגם אדריכלי כפי שרבים קוראים לו, הוא ייצוג פיזי בקנה מידה של מבנה, מתחם או תוכנית. בניית מודל אדריכלי כוללת חמישה חלקים, וכולם נעשים אצלנו תחת אחריות אחת:</p>
+              <ul className="mt-5 space-y-3 text-base">
+                {includes.map((item) => (
+                  <li key={item.title}>
+                    <strong className="font-semibold text-[color:var(--navy-950)]">{item.title}.</strong> {item.text}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5">התוצאה נותנת למבקרים דרך לראות יחד את הפרויקט, את הפרטים שלו ואת הקשר שלו לסביבה.</p>
             </div>
           </div>
         </section>
@@ -170,8 +184,8 @@ export default function ArchitecturalModelsPage() {
         <section className="surface-ice py-16 sm:py-20" aria-labelledby="service-uses">
           <div className="container-x">
             <p className="eyebrow mb-3 text-[color:var(--gold-700)]">לכל פרויקט יש מטרה אחרת</p>
-            <h2 id="service-uses" className="h2 heading-accent max-w-xl text-balance">המודל הנכון למקום שבו תציגו אותו</h2>
-            <div className="mt-9 grid gap-4 md:grid-cols-3">
+            <h2 id="service-uses" className="h2 heading-accent max-w-xl text-balance">סוגי מודלים לפי השימוש</h2>
+            <div className="mt-9 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               {useCases.map((item) => (
                 <article key={item.title} className="rounded-2xl border border-[color:var(--navy-950)]/10 bg-white p-7 shadow-[0_14px_36px_-30px_rgba(10,21,38,0.4)]">
                   <h3 className="h3 text-[color:var(--navy-950)]">{item.title}</h3>
@@ -214,7 +228,7 @@ export default function ArchitecturalModelsPage() {
         <section className="surface-navy-900 py-16 sm:py-20" aria-labelledby="service-process">
           <div className="container-x">
             <p className="eyebrow mb-3 text-[color:var(--steel-300)]">מהרעיון עד ההצבה</p>
-            <h2 id="service-process" className="h2 heading-accent max-w-xl text-balance text-white">תהליך ברור, שלב אחרי שלב</h2>
+            <h2 id="service-process" className="h2 heading-accent max-w-xl text-balance text-white">תהליך הייצור ולוחות הזמנים</h2>
             <div className="mt-9 grid gap-7 md:grid-cols-3">
               {steps.map((step) => (
                 <div key={step.title} className="border-t border-white/20 pt-5">
@@ -223,9 +237,33 @@ export default function ArchitecturalModelsPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-10 text-sm text-white/65">
+            <p className="mt-10 max-w-3xl leading-relaxed text-white/75">
+              כמה זמן זה לוקח? מודלים קטנים ופשוטים יכולים להיות מוכנים בתוך ימים ספורים. מודלים בינוניים דורשים בדרך כלל מספר שבועות, ומתחמים גדולים ומורכבים יכולים להימשך יותר, לפי היקף העבודה ורמת הפירוט. לוח זמנים לפרויקט שלכם תקבלו יחד עם הצעת המחיר.
+            </p>
+            <p className="mt-6 text-sm text-white/65">
               רוצים להכיר את התהליך לעומק? <Link href="/knowledge/architectural-model-production-process" className="font-semibold text-white underline underline-offset-4 hover:text-[color:var(--steel-300)]">קראו את המדריך המלא לייצור מודל אדריכלי</Link>.
             </p>
+          </div>
+        </section>
+
+        <section className="surface-white py-16 sm:py-20" aria-labelledby="service-depth">
+          <div className="container-x">
+            <p className="eyebrow mb-3 text-[color:var(--gold-700)]">לפני שמבקשים הצעה</p>
+            <h2 id="service-depth" className="h2 heading-accent max-w-xl text-balance">קנה מידה, חומרים ומחיר</h2>
+            <div className="mt-9 grid gap-8 text-[color:var(--ink-950)]/75 lg:grid-cols-3">
+              <div>
+                <h3 className="h3 text-[color:var(--navy-950)]">איזה קנה מידה מתאים?</h3>
+                <p className="mt-3 leading-relaxed">בפרויקטים המוצגים באתר יש מודלים בקני מידה כמו 1:75 ו־1:100 לבניינים, ו־1:200 עד 1:1000 למתחמים גדולים יותר. הבחירה תלויה בגודל השטח, במקום הפיזי לתצוגה ובפרטים שחשוב להראות. נבדוק יחד מה נשאר קריא גם מרחוק וגם מקרוב.</p>
+              </div>
+              <div>
+                <h3 className="h3 text-[color:var(--navy-950)]">מאילו חומרים מייצרים את המודל?</h3>
+                <p className="mt-3 leading-relaxed">הייצור משלב הדפסת מודלים בתלת מימד עם עבודת הרכבה וגימור ידנית. לפי אופי הפרויקט אפשר לשלב פרספקס, עץ, PVC, צבע, צמחייה ותאורה. שיטת הייצור והחומרים נקבעים אחרי בדיקת התוכניות והמקום שבו המודל יוצג. להרחבה: <Link href="/knowledge/architectural-model-materials" className="font-semibold text-[color:var(--gold-700)] underline underline-offset-4 hover:text-[color:var(--navy-950)]">מאילו חומרים מיוצרים מודלים אדריכליים</Link>.</p>
+              </div>
+              <div>
+                <h3 className="h3 text-[color:var(--navy-950)]">מה משפיע על המחיר?</h3>
+                <p className="mt-3 leading-relaxed">ההיקף הפיזי, קנה המידה, רמת הפירוט, מספר המבנים, מורכבות הסביבה, תאורה, מעמד תצוגה ומוכנות הקבצים משפיעים על ההצעה. אין מחיר אחיד לכל פרויקט. אחרי קבלת התוכניות, מועד ההצבה והדרישות נוכל להציע היקף עבודה ולוח זמנים שמתאימים למודל שלכם.</p>
+              </div>
+            </div>
           </div>
         </section>
 
