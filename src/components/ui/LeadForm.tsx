@@ -56,7 +56,7 @@ export function LeadForm({
   formName = "lead_form",
   location,
   source = "website",
-  emailOptional = false,
+  emailOptional = true,
   successRedirectPath,
   budget,
   goal,
@@ -70,8 +70,8 @@ export function LeadForm({
   location: string;
   /** Lead origin recorded in the email + sheet. Defaults to the main site. */
   source?: LeadSource;
-  /** Email becomes optional (name + phone suffice) — used on the paid landing
-   *  page, where every required field costs conversions. */
+  /** Email is optional by default (name + phone suffice; every required field
+   *  costs conversions). Pass `false` to require it. */
   emailOptional?: boolean;
   /** Full-page destination after a successful submission, for campaign forms. */
   successRedirectPath?: string;
