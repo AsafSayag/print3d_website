@@ -18,6 +18,15 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/(videos|brand|projects|project_pages|clients|landing)/(.*)\\.(webp|jpg|jpeg|png|avif|webm|mp4)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     }
   ]
 }

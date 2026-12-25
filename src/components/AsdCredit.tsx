@@ -19,13 +19,8 @@ export function AsdCredit({ site, tone = "dark", lang = "he" }: Props) {
         target="_blank"
         rel="noopener noreferrer"
         className={styles.credit}
-        aria-label={
-          he
-            ? "נבנה על ידי Asaf Sayag, AS Digital (נפתח בחלון חדש)"
-            : "Built by Asaf Sayag, AS Digital (opens in a new tab)"
-        }
       >
-        <span className={styles.label}>{he ? "נבנה על ידי" : "Built by"}</span>
+        <span>{he ? "נבנה על ידי" : "Built by"}</span>
         {/* eslint-disable-next-line @next/next/no-img-element -- tiny static mark, no optimisation needed */}
         <img
           src={tone === "light" ? "/asd/as-mark.png" : "/asd/as-mark-white.png"}
@@ -38,6 +33,10 @@ export function AsdCredit({ site, tone = "dark", lang = "he" }: Props) {
         />
         <span className={styles.name} dir="ltr">
           Asaf Sayag
+        </span>
+        {/* Read out, not shown: the accessible name starts with the visible text (WCAG 2.5.3). */}
+        <span className="sr-only">
+          {he ? ", AS Digital (נפתח בחלון חדש)" : ", AS Digital (opens in a new tab)"}
         </span>
       </a>
     </div>
