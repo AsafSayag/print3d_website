@@ -114,7 +114,7 @@ export function Services() {
               location: "home_services",
             })}
           >
-            איך אנחנו מייצרים מודלים אדריכליים
+            בניית מודלים אדריכליים
           </Link>
           <Link
             href="/projects"
@@ -140,6 +140,16 @@ export function Services() {
             </svg>
           </Link>
         </div>
+        <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-[color:var(--ink-950)]/70">
+          לא בטוחים איזה מודל מתאים לשלב שבו אתם נמצאים? כך אנחנו ניגשים ל
+          <Link
+            href="/services/architectural-models"
+            className="font-semibold text-[color:var(--gold-700)] underline underline-offset-4 hover:text-[color:var(--navy-950)]"
+          >
+            ייצור מודלים אדריכליים
+          </Link>{" "}
+          לכל פרויקט.
+        </p>
       </div>
     </section>
   );

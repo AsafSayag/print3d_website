@@ -101,6 +101,14 @@ export default async function GlossaryTermPage({ params }: { params: Params }) {
                 {term.definition}
               </p>
 
+              {term.slug === "architectural-model" && (
+                <p className="mt-6 leading-relaxed text-[color:var(--ink-950)]/80">
+                  צריכים מודל לפרויקט? כך נראית אצלנו{" "}
+                  <Link href="/services/architectural-models" className="font-semibold text-[color:var(--gold-700)] underline-offset-4 hover:underline">בניית מודלים אדריכליים</Link>{" "}
+                  ליזמים, לאדריכלים ולמשרדי מכירות.
+                </p>
+              )}
+
               {modelContext && (
                 <section className="mt-8 rounded-2xl border border-black/10 bg-[color:var(--ice-050)] p-6">
                   <h2 className="font-display text-xl font-bold text-[color:var(--ink-950)]">
@@ -112,7 +120,7 @@ export default async function GlossaryTermPage({ params }: { params: Params }) {
                 </section>
               )}
 
-              {(article || project) && (
+              {
                 <section className="mt-8 rounded-2xl border border-black/10 bg-[color:var(--ice-050)] p-6">
                   <h2 className="font-display text-xl font-bold text-[color:var(--ink-950)]">
                     להעמקה ודוגמאות
@@ -123,6 +131,9 @@ export default async function GlossaryTermPage({ params }: { params: Params }) {
                         מדריך: <Link href={articlePath} className="font-semibold text-[color:var(--gold-700)] underline-offset-4 hover:underline">{article.title}</Link>
                       </li>
                     )}
+                    <li>
+                      השירות שלנו: <Link href="/services/architectural-models" className="font-semibold text-[color:var(--gold-700)] underline-offset-4 hover:underline">ייצור מודלים אדריכליים</Link>
+                    </li>
                     {term.slug === "urban-renewal" && (
                       <li>
                         השירות שלנו: <Link href="/services/urban-renewal-models" className="font-semibold text-[color:var(--gold-700)] underline-offset-4 hover:underline">מודלים להתחדשות עירונית ופינוי־בינוי</Link>
@@ -135,7 +146,7 @@ export default async function GlossaryTermPage({ params }: { params: Params }) {
                     )}
                   </ul>
                 </section>
-              )}
+              }
 
               {related.length > 0 && (
                 <div className="mt-12 border-t border-black/10 pt-8">

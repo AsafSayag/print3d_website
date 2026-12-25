@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { analyticsAttrs } from "@/lib/analytics";
 import { CONTACT, whatsappHref } from "@/lib/constants";
@@ -31,6 +32,13 @@ export function ProjectCta({ projectName }: { projectName: string }) {
             שלחו פרטים בוואטסאפ
           </a>
         </div>
+        <p className="mx-auto mt-8 max-w-2xl text-sm leading-relaxed text-white/65">
+          רוצים לדעת איך זה עובד? קראו על{" "}
+          <Link href="/services/architectural-models" className="font-semibold text-white underline underline-offset-4 hover:text-[color:var(--steel-300)]">
+            בניית מודלים אדריכליים
+          </Link>{" "}
+          אצלנו, מהתוכניות ועד ההצבה.
+        </p>
       </div>
     </section>
   );
